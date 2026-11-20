@@ -78,7 +78,7 @@ return `<div class="don"><i style="background:conic-gradient(${g})"></i><div cla
 const tb=(h,r)=>`<div class="tw"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
 const tag=(t,c='')=>`<span class="tag ${c}">${t}</span>`,pg=n=>`<span class="pg"><u style="width:${n}%"></u></span>${n}%`;
 const dept=[['Kitchen',83],['Floor / Service',76],['Bar',24],['Steward & Housekeeping',22],['Kasir & Front Office',19],['Manajerial Outlet',16],['Finance & Accounting',5],['Procurement',4],['HRD',4],['Area Manager',1]];
-const emp=[['MTK-HO-26-002','Andika Roni Saputra','HRD','Supervisor HRD (M3)','Mini HQ Solo','Kontrak','2026','Riil'],['MTK-HO-26-001','Wendy Kurniawan Wijayanto','Procurement','Procurement Manager (M2)','Mini HQ Solo','Kontrak','2026','Riil'],['MTK-0012','Ratna Wulandari','Floor / Service','Restaurant Manager','May Star','Tetap','2016'],['MTK-0045','Bagas Prasetyo','Kasir & Front Office','Senior','May Star','Tetap','2018'],['MTK-0101','Dewi Anggraini','Procurement','Supervisor','Mini HQ Solo','Tetap','2019'],['MTK-0158','Fajar Nugroho','Kitchen','Staf','Shu Guo Yin Xiang','Kontrak','2024'],['MTK-0177','Siti Maharani','Finance & Accounting','Senior','Mini HQ Solo','Tetap','2021'],['MTK-0203','Yoga Pratama','Bar','Staf','May Star','Kontrak','2025'],['MTK-0229','Intan Permata','HRD','Staf','Mini HQ Solo','Probation','2026'],['MTK-0241','Rizky Ramadhan','Kasir & Front Office','Staf','You Ma You La','Probation','2026'],['MTK-0250','Laras Setiawati','Kitchen','Staf','May Star','Magang','2026']];
+const emp=[['MTK-0012','Ratna Wulandari','Floor / Service','Restaurant Manager','May Star','Tetap','2016'],['MTK-0045','Bagas Prasetyo','Kasir & Front Office','Senior','May Star','Tetap','2018'],['MTK-0101','Dewi Anggraini','Procurement','Supervisor','Mini HQ Solo','Tetap','2019'],['MTK-0158','Fajar Nugroho','Kitchen','Staf','Shu Guo Yin Xiang','Kontrak','2024'],['MTK-0177','Siti Maharani','Finance & Accounting','Senior','Mini HQ Solo','Tetap','2021'],['MTK-0203','Yoga Pratama','Bar','Staf','May Star','Kontrak','2025'],['MTK-0229','Intan Permata','HRD','Staf','Mini HQ Solo','Probation','2026'],['MTK-0241','Rizky Ramadhan','Kasir & Front Office','Staf','You Ma You La','Probation','2026'],['MTK-0250','Laras Setiawati','Kitchen','Staf','May Star','Magang','2026']];
 const st=s=>tag(s,s=='Tetap'?'g':s=='Kontrak'?'':'o');
 const V={
 ringkasan:['Ringkasan HRD','Gambaran singkat seluruh modul SDM',()=>kpi('Karyawan aktif',254,'+40 dalam 12 bulan')+kpi('Turnover tahunan',pct(sum(X),sum(HC)/12),'Sukarela 29, tidak sukarela 14','down')+kpi('Kehadiran bulan ini','96,2%','+0,4 poin dari Okt','up')+kpi('Lowongan terbuka',9,'17 kandidat diterima tahun ini')
@@ -155,10 +155,9 @@ const draw=()=>{const t=$('#lt').value,L=E($('#lo').value);$('#le').style.displa
 $('#lt').onchange=draw;$('#lo').onchange=fill;$('#ls').onchange=draw;fill();
 $('#ld').onclick=()=>dl('laporan_'+$('#lt').value+'.html','<!DOCTYPE html><html lang="id"><meta charset="utf-8"><title>Laporan</title><style>body{font:13px Arial;padding:24px;color:#111}table{width:100%;border-collapse:collapse}td,th{border:1px solid #bbb;padding:5px 7px;text-align:left}th{background:#eef5fb}.sig{display:flex;justify-content:space-around;margin-top:40px;text-align:center}.sig div{width:200px;padding-top:56px}.sig b{display:block;border-top:1px solid #111;padding-top:4px}</style><body>'+$('#doc').innerHTML);
 $('#lc').onclick=()=>{const t=$('#lt').value;if(t=='slip')return toast('Slip gaji diunduh lewat tombol Unduh laporan (HTML).');const[h,r]=DS[t](E($('#lo').value));dl(t+'.csv','\ufeff'+csv(h,r))}}];
-let RL=[{nik:'MTK-HO-26-002',nama:'Andika Roni Saputra',pj:'Andika',jab:'Supervisor HRD',dept:'Human Resources Development',gr:'M3',atasan:'Area Manager',st:'Kontrak',unit:'Group',masuk:'16 Nov 2026',akhir:'15 Nov 2027',lhr:'1999-03-16',pend:'D4/S1 Psikologi',dok:[0,0,0,1,1,1,0,1]},
-{nik:'MTK-HO-26-001',nama:'Wendy Kurniawan Wijayanto',pj:'Wendy',jab:'Procurement Manager',dept:'Procurement',gr:'M2',atasan:'(belum diisi)',st:'Kontrak',unit:'Group',masuk:'26 Okt 2026',akhir:'(belum diisi)',lhr:'1994-03-02',pend:'D4/S1 Ilmu Hukum',dok:[1,0,0,1,1,1,1,1]}];
+let RL=[];
 const DK=['NPWP','BPJS Kesehatan','BPJS Ketenagakerjaan','No. rekening','Scan KTP','Kartu keluarga','Scan NPWP','Pas foto'];
-let AT=[['2026-11-16','Andika','07:50:00','17:25:42'],['2026-11-16','Wendy','07:50:00','17:36:51'],['2026-11-17','Wendy','07:46:30','18:42:37'],['2026-11-17','Andika','07:58:21','17:53:04'],['2026-11-18','Wendy','07:44:04','18:01:39'],['2026-11-18','Andika','07:58:20','17:11:54'],['2026-11-19','Wendy','07:48:31','19:03:05'],['2026-11-19','Andika','07:59:24','17:37:14'],['2026-11-20','Wendy','07:53:56',''],['2026-11-20','Andika','07:58:48','']];
+let AT=[];
 const tm=t=>{const[a,b,c]=t.split(':').map(Number);return a*60+b+c/60},fmd=m=>Math.floor(m/60)+' j '+Math.round(m%60)+' m',age=l=>Math.floor((new Date('2026-11-20')-new Date(l))/31557600000);
 const MN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];let REALEMP=[],PER='',DBH=null;
 const mt=(r,n)=>{const a=r.nama.toLowerCase(),b=n.toLowerCase();return a.startsWith(b)||b.startsWith(a)};
@@ -187,14 +186,14 @@ IMP=rows.map(r=>({tgl:dt(r.Tanggal),jam:tt(r.Jam),nama:String(r.Nama||'').trim()
 $('#is').textContent=IMP.length?IMP.length+' baris absensi terbaca.':'Tidak ada baris yang cocok. Pastikan ada kolom Tanggal, Jam, Nama, dan Jenis (Masuk atau Pulang).';$('#ip').innerHTML=IMP.length?tb(['Tanggal','Jam','Nama','Jabatan','Jenis'],IMP.slice(0,8).map(r=>[r.tgl,r.jam,esc(r.nama),esc(r.jab),r.jenis])):'';$('#ib').disabled=!IMP.length}catch(x){$('#is').textContent='File tidak bisa dibaca. Gunakan file .xlsx atau .csv.'}};
 $('#ib').onclick=async()=>{$('#ib').disabled=true;const key=r=>(r.tgl+'-'+r.nama+'-'+r.jenis).replace(/[^A-Za-z0-9_-]/g,'_');
 try{if(DBH){for(let i=0;i<IMP.length;i+=20)await Promise.all(IMP.slice(i,i+20).map(r=>DBH.collection('absensi').doc(key(r)).set(r)));const b=await DBH.collection('absensi').get();setAbs(b.docs.map(d=>d.data()));toast('Absensi tersimpan di database.')}else{setAbs(IMP);toast('Database tidak tersedia. Data hanya tampil di sesi ini.')}location.hash='hq'}catch(e){toast('Gagal menyimpan ke database.');$('#ib').disabled=false}}}];
-V.hq=['Mini HQ Solo · Data Riil','Dari file Data Karyawan dan Absensi yang Anda unggah (absensi dari database)',()=>{
+V.hq=['Mini HQ Solo · Data Riil','Data dari Google Sheets (tab Data Karyawan dan Absensi)',()=>{
 const ds=[...new Set(AT.map(a=>a[0]))],done=AT.filter(a=>a[3]),dur=done.map(a=>tm(a[3])-tm(a[2])),ra=REALEMP;
-return kpi('Karyawan terdaftar',RL.length,'Mini HQ Solo, status kontrak (PKWT)')+kpi('Kehadiran '+PER,Math.min(100,Math.round(AT.length/(RL.length*ds.length)*100))+'%',AT.length+' dari '+RL.length*ds.length+' hari kerja karyawan','up')+kpi('Terlambat',sum(ra.map(e=>e.telat)),'batas masuk 08.15','up')+kpi('Rata-rata durasi kerja',fmd(sum(dur)/dur.length),done.length+' hari lengkap masuk dan pulang')
-+card('Data karyawan',tb(['NIK','Nama','Departemen','Jabatan (grade)','Atasan','Status','Bergabung','Akhir kontrak','Usia','Pendidikan'],RL.map(r=>[r.nik,esc(r.nama),r.dept,r.jab+' ('+r.gr+')',r.atasan,tag(r.st),r.masuk,r.akhir,age(r.lhr)+' th',r.pend])),'s12')
+return kpi('Karyawan terdaftar',RL.length,'Mini HQ Solo, status kontrak (PKWT)')+kpi('Kehadiran '+PER,(RL.length&&ds.length?Math.min(100,Math.round(AT.length/(RL.length*ds.length)*100)):0)+'%',AT.length+' dari '+RL.length*ds.length+' hari kerja karyawan','up')+kpi('Terlambat',sum(ra.map(e=>e.telat)),'batas masuk 08.15','up')+kpi('Rata-rata durasi kerja',(dur.length?fmd(sum(dur)/dur.length):'-'),done.length+' hari lengkap masuk dan pulang')
++card('Data karyawan',tb(['NIK','Nama','Departemen','Jabatan (grade)','Atasan','Status','Bergabung','Akhir kontrak','Usia','Pendidikan'],RL.map(r=>[r.nik,esc(r.nama),r.dept,r.jab+' ('+r.gr+')',r.atasan,tag(r.st),r.masuk,r.akhir,(r.lhr?age(r.lhr)+' th':'-'),r.pend])),'s12')
 +card('Absensi harian',tb(['Tanggal','Nama','Masuk','Pulang','Durasi','Status'],AT.map(a=>[(+a[0].slice(8))+' '+MN[+a[0].slice(5,7)-1],a[1],a[2].slice(0,5),a[3]?a[3].slice(0,5):'belum pulang',a[3]?fmd(tm(a[3])-tm(a[2])):'-',tag(tm(a[2])>495?'Terlambat':'Tepat waktu',tm(a[2])>495?'o':'g')])),'s8')
 +card('Rekap '+PER,tb(['Nama','Hadir','Terlambat','Estimasi lembur'],ra.map(e=>[e.nama.split(' ')[0],e.hadir+' hari',e.telat,e.lem+' jam'])),'s4')
 +card('Kelengkapan data karyawan',tb(['Nama','Kelengkapan','Belum ada'],RL.map(r=>[r.nama.split(' ')[0],pg(Math.round(sum(r.dok)/8*100)),DK.filter((k,i)=>!r.dok[i]).join(', ')])),'s12')
-+card('Catatan kualitas data','<ul style="margin:0;padding-left:18px;line-height:1.7"><li>Nama jabatan di file Absensi (Purchasing) berbeda dengan file Data Karyawan (Procurement Manager). Samakan agar laporan konsisten.</li><li>Sheet Rekap Bulanan menghitung 10 hari tanpa keterangan sejak 2 Nov, padahal data absensi baru mulai 16 Nov dan Andika baru bergabung 16 Nov. Dashboard ini menghitung mulai 16 Nov.</li><li>Atasan langsung dan akhir kontrak Wendy belum diisi.</li><li>BPJS Kesehatan dan Ketenagakerjaan belum diisi untuk keduanya. NPWP Andika kosong.</li><li>Email Andika tampaknya salah ketik. Mohon dicek.</li><li>Jam masuk 08.00 dengan toleransi 15 menit mengikuti sheet Pengaturan. Jam pulang 17.00 untuk estimasi lembur adalah asumsi.</li></ul>','s12')}];
++card('Catatan kualitas data',qn(),'s12')}];
 const U=['Manager (M2)','Supervisor (M3)','Senior Staf (M4)','Staf (M5)','Junior Staf (M6)'],FLR=['Supervisor','Captain','Guest Relations Officer','Server/Waiter','Busser/Runner','Cashier'],KIT=['Head Chef','Demi Chef','Cook','Cook Helper','Dishwasher/Steward'];
 const ORG=[['Mini Headquarter Solo','Area Manager (M1)',[['Procurement',U],['Finance & Accounting',U],['Human Resources Development',U]]],
 ['May Star','Restaurant Manager (O1)',[['Service Department',['Supervisor','Head Cashier','Cashier','F&B Service: Waiters, Runners','Front Office','Food Checker','Site Checker']],['Bar Department',['Bartender']],['Kitchen Department',['Head Chef','Cook: Steam, Butcher, Porridge & Noodle, Dimsum','Warehouse','Steward']],['Housekeeping',['Staf Housekeeping']]]],
@@ -209,27 +208,44 @@ const N=[['ringkasan','Ringkasan'],['#','Outlet'],['hq','Mini HQ Solo (data riil
 function go(){const k=V[location.hash.slice(1)]?location.hash.slice(1):'ringkasan',[t,s,b,i]=V[k];$('#ttl').textContent=t;$('#sb').textContent=s;$('#v').innerHTML=b();i&&i();
 $('#nav').innerHTML=N.map(([id,l])=>id=='#'?`<small>${l}</small>`:`<a href="#${id}" class="${id==k?'on':''}">${l}</a>`).join('')}
 
+
+function qn(){
+ if(!RL.length&&!AT.length)return '<p class="sub">Belum ada data. Isi tab Data Karyawan dan Absensi di Google Sheets, lalu tunggu sinkron atau muat ulang halaman.</p>';
+ const n=[],fn=a=>a.map(r=>esc(r.nama.split(' ')[0])).join(', ');
+ const tk=[...new Set(AT.map(a=>a[1]))].filter(a=>!RL.some(r=>mt(r,a)));
+ if(tk.length)n.push('Nama di absensi yang tidak cocok dengan Data Karyawan: '+tk.map(esc).join(', ')+'. Samakan penulisannya.');
+ const at=RL.filter(r=>/belum diisi/.test(r.atasan));if(at.length)n.push('Atasan langsung belum diisi: '+fn(at)+'.');
+ const ak=RL.filter(r=>/^(Kontrak|Probation|Magang)$/.test(r.st)&&/belum diisi/.test(r.akhir));if(ak.length)n.push('Akhir kontrak belum diisi: '+fn(ak)+'.');
+ const dk=RL.filter(r=>sum(r.dok)<8).length;if(dk)n.push(dk+' dari '+RL.length+' karyawan dokumennya belum lengkap (lihat tabel kelengkapan).');
+ n.push('Jam masuk 08.00 dengan toleransi 15 menit. Jam pulang 17.00 untuk estimasi lembur adalah asumsi.');
+ return '<ul style="margin:0;padding-left:18px;line-height:1.7">'+n.map(x=>'<li>'+x+'</li>').join('')+'</ul>'}
 /* ===== SINKRON GOOGLE SHEETS ===== */
 const SHEET={url:'https://script.google.com/macros/s/AKfycbzl3cvrSXL3GeDtEih4c_Y2q1-mTfmTpDdkkDYCQ0tnu5ITOmRkIFyrtbVWPaNh4NZNEg/exec',token:'https://script.google.com/macros/s/AKfycbzl3cvrSXL3GeDtEih4c_Y2q1-mTfmTpDdkkDYCQ0tnu5ITOmRkIFyrtbVWPaNh4NZNEg/exec',every:120000}; /* isi url Web App Apps Script + token; every = jeda cek (ms) */
 const ISI=v=>String(v||'').trim()!=='',
 GR=j=>/area manager/i.test(j)?'M1':/manager/i.test(j)?'M2':/supervisor|spv/i.test(j)?'M3':/senior/i.test(j)?'M4':/junior/i.test(j)?'M6':'M5',
 ST=v=>/probation/i.test(v)?'Probation':/magang|intern/i.test(v)?'Magang':/pkwtt|tetap/i.test(v)?'Tetap':/pkwt|kontrak/i.test(v)?'Kontrak':String(v||'').trim(),
 DKC=['npwp','bpjs kesehatan','bpjs ketenagakerjaan','no. rekening','scan ktp','kartu keluarga','scan npwp','pas foto 3x4'];
+const sdt=v=>{if(typeof v=='number')return new Date(Date.UTC(1899,11,30)+Math.floor(v)*864e5).toISOString().slice(0,10);v=String(v||'').trim();let m=v.match(/^(\d{4})-(\d\d)-(\d\d)/);if(m)return m[0];m=v.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})/);return m?m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'):''},
+stt=v=>{if(typeof v=='number'){const x=Math.round((v%1)*86400);return[Math.floor(x/3600),Math.floor(x%3600/60),x%60].map(n=>String(n).padStart(2,'0')).join(':')}const m=String(v||'').match(/(\d{1,2})[:.](\d\d)(?:[:.](\d\d))?/);return m?m[1].padStart(2,'0')+':'+m[2]+':'+(m[3]||'00'):''};
 let SIG='',SB=null;
-function badge(t,bad){if(!SB){SB=document.createElement('div');SB.style.cssText='position:fixed;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));font-size:12px;padding:4px 10px;border-radius:999px;background:var(--sf);border:1px solid var(--ln);color:var(--mu);z-index:9';document.body.appendChild(SB)}SB.textContent=t;SB.style.color=bad?'var(--bad)':'var(--mu)'}
+function badge(t,bad){if(!SB){SB=document.createElement('div');SB.style.cssText='position:fixed;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));font-size:12px;padding:4px 12px;border-radius:12px;max-width:calc(100vw - 24px);background:var(--sf);border:1px solid var(--ln);color:var(--mu);z-index:9';document.body.appendChild(SB)}SB.textContent=t;SB.style.color=bad?'var(--bad)':'var(--mu)'}
 async function pullSheet(){
  try{
-  const r=await fetch(SHEET.url+'?token='+encodeURIComponent(SHEET.token)+'&_='+Date.now()),j=await r.json();
+  let r,j;
+  try{r=await fetch(SHEET.url+'?token='+encodeURIComponent(SHEET.token)+'&_='+Date.now())}catch(e){throw new Error('tidak bisa terhubung ke URL (cek URL /exec dan akses Anyone)')}
+  if(!r.ok)throw new Error('server membalas HTTP '+r.status+' (cek URL /exec dan deploy ulang)');
+  try{j=await r.json()}catch(e){throw new Error('balasan bukan JSON (akses harus Anyone, lalu deploy versi baru)')}
+  if(j.error==='unauthorized')throw new Error('token tidak sama dengan di Code.gs');
   if(j.error)throw new Error(j.error);
   const sig=JSON.stringify([j.karyawan,j.absensi]);
   if(sig!==SIG){SIG=sig;
-   const kk=(j.karyawan||[]).filter(k=>k['nik karyawan']&&k['nama lengkap']).map(k=>{const n=k['nama lengkap'].trim(),jb=String(k['jabatan']||'').trim();return{nik:String(k['nik karyawan']).trim(),nama:n,pj:n.split(' ')[0],jab:jb,dept:k['departemen']||'',gr:GR(jb),atasan:String(k['atasan langsung']||'').trim()||'(belum diisi)',st:ST(k['status kepegawaian']),unit:k['unit kerja']||'Group',masuk:fd(dt(k['tanggal bergabung'])),akhir:fd(dt(k['akhir kontrak'])),lhr:dt(k['tanggal lahir']),pend:[k['pendidikan terakhir'],k['jurusan']].filter(ISI).join(' ')||'(belum diisi)',dok:DKC.map(c=>ISI(k[c])?1:0)}});
-   if(kk.length)RL=kk.sort((x,y)=>x.nik<y.nik?-1:1);
-   setAbs((j.absensi||[]).map(r=>({tgl:dt(r.tanggal),jam:tt(r.jam),nama:String(r.nama||'').trim(),jab:String(r.jabatan||'').trim(),jenis:String(r.jenis||'').trim()})).filter(r=>r.tgl&&r.jam&&r.nama&&/^(Masuk|Pulang)$/.test(r.jenis)));
+   const kk=(j.karyawan||[]).filter(k=>k['nik karyawan']&&k['nama lengkap']).map(k=>{const n=k['nama lengkap'].trim(),jb=String(k['jabatan']||'').trim();return{nik:String(k['nik karyawan']).trim(),nama:n,pj:n.split(' ')[0],jab:jb,dept:k['departemen']||'',gr:GR(jb),atasan:String(k['atasan langsung']||'').trim()||'(belum diisi)',st:ST(k['status kepegawaian']),unit:k['unit kerja']||'Group',masuk:fd(sdt(k['tanggal bergabung'])),akhir:fd(sdt(k['akhir kontrak'])),lhr:sdt(k['tanggal lahir']),pend:[k['pendidikan terakhir'],k['jurusan']].filter(ISI).join(' ')||'(belum diisi)',dok:DKC.map(c=>ISI(k[c])?1:0)}});
+   RL=kk.sort((x,y)=>x.nik<y.nik?-1:1);
+   setAbs((j.absensi||[]).map(r=>({tgl:sdt(r.tanggal),jam:stt(r.jam),nama:String(r.nama||'').trim(),jab:String(r.jabatan||'').trim(),jenis:String(r.jenis||'').trim()})).filter(r=>r.tgl&&r.jam&&r.nama&&/^(Masuk|Pulang)$/.test(r.jenis)));
    const a=document.activeElement;if(!(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)))go();
   }
   badge('Sinkron Sheets: '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}));
- }catch(e){badge('Sheets gagal dibaca – tampilan memakai data terakhir',1)}
+ }catch(e){console.error(e);badge('Sheets gagal dibaca: '+(e&&e.message||e),1)}
 }
 async function initSheet(){
  if(!SHEET.url){initDb();return}
