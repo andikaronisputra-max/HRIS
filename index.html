@@ -225,7 +225,7 @@ function qn(){
  n.push('Jam masuk 08.00 dengan toleransi 15 menit. Jam pulang 17.00 untuk estimasi lembur adalah asumsi.');
  return '<ul style="margin:0;padding-left:18px;line-height:1.7">'+n.map(x=>'<li>'+x+'</li>').join('')+'</ul>'}
 /* ===== SINKRON GOOGLE SHEETS ===== */
-const SHEET={url:'https://script.google.com/macros/s/AKfycbwHNiFbMM3DnNjizpB7skC6zvZuAODfbtkGa79MNQQ8O_yR9_WlSq1v6zfkpQprdsW_/exec',every:120000}; /* isi url Web App Apps Script + token; every = jeda cek (ms) */
+const SHEET={url:'https://script.google.com/macros/s/AKfycbx_SqLvIzMkqvL6NRMLEVAGWdBjvdGJyn1rL1kgGzhtSsMPl1jtR-V6UvaFLPA5d3f9/exec',every:120000}; /* isi url Web App Apps Script + token; every = jeda cek (ms) */
 const ISI=v=>String(v||'').trim()!=='',
 GR=j=>/area manager/i.test(j)?'M1':/manager/i.test(j)?'M2':/supervisor|spv/i.test(j)?'M3':/senior/i.test(j)?'M4':/junior/i.test(j)?'M6':'M5',
 ST=v=>/probation|percobaan/i.test(v)?'Probation':/magang|intern/i.test(v)?'Magang':/pkwtt|tetap/i.test(v)?'Tetap':/pkwt|kontrak/i.test(v)?'Kontrak':String(v||'').trim(),
