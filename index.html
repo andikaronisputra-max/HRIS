@@ -219,6 +219,10 @@ function qn(){
  const n=[],fn=a=>a.map(r=>esc(r.nama.split(' ')[0])).join(', ');
  const tk=[...new Set(AT.map(a=>a[1]))].filter(a=>!RL.some(r=>mt(r,a)));
  if(tk.length)n.push('Nama di absensi yang tidak cocok dengan Data Karyawan: '+tk.map(esc).join(', ')+'. Samakan penulisannya.');
+ const nk=RL.filter(r=>r.nik=='(belum diisi)');if(nk.length)n.push('NIK karyawan belum diisi: '+fn(nk)+'.');
+ const uk=RL.filter(r=>r.out=='Belum diisi');if(uk.length)n.push('Unit kerja belum diisi: '+fn(uk)+'.');
+ const fu=RL.filter(r=>r.mi&&r.mi>new Date().toISOString().slice(0,10));if(fu.length)n.push('Tanggal bergabung masih di masa depan: '+fn(fu)+'.');
+ const dn=Object.entries(RL.reduce((m,r)=>(m[r.nama.split(' ')[0].toLowerCase()]=(m[r.nama.split(' ')[0].toLowerCase()]||0)+1,m),{})).filter(x=>x[1]>1).map(x=>x[0]);if(dn.length)n.push('Nama depan kembar ('+dn.join(', ')+'): di absensi tulis nama lengkap agar tidak tertukar.');
  const at=RL.filter(r=>/belum diisi/.test(r.atasan));if(at.length)n.push('Atasan langsung belum diisi: '+fn(at)+'.');
  const ak=RL.filter(r=>/^(Kontrak|Probation|Magang)$/.test(r.st)&&/belum diisi/.test(r.akhir));if(ak.length)n.push('Akhir kontrak belum diisi: '+fn(ak)+'.');
  const dk=RL.filter(r=>sum(r.dok)<8).length;if(dk)n.push(dk+' dari '+RL.length+' karyawan dokumennya belum lengkap (lihat tabel kelengkapan).');
@@ -237,13 +241,15 @@ function badge(t,bad){if(!SB){SB=document.createElement('div');SB.style.cssText=
 const post=b=>fetch(SHEET.url,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(b)}).then(r=>r.json());
 let TK=sessionStorage.getItem('tk')||'',US=null;try{US=JSON.parse(sessionStorage.getItem('us'))}catch(e){}
 function logout(){sessionStorage.clear();location.hash='';location.reload()}
-const OUTN=u=>/shu/i.test(u)?'Shu Guo Yin Xiang':/you/i.test(u)?'You Ma You La':/may/i.test(u)?'May Star':'Mini HQ Solo',N0=v=>+String(v||0).replace(/[^\d.-]/g,'')||0;
+const DP=d=>{d=String(d||'').trim();return /human|hrd|sdm/i.test(d)?'HRD':/procure|purchas/i.test(d)?'Procurement':/financ|account|keuangan/i.test(d)?'Finance & Accounting':/area/i.test(d)?'Area Manager':/bar\b/i.test(d)?'Bar':/dapur|kitchen|dimsum|butcher|cook|chef/i.test(d)?'Kitchen':/steward|stemer|housekeep/i.test(d)?'Steward & Housekeeping':/floor|service|fnb|f&b|resto|waiter|kasir|cashier/i.test(d)?'Floor / Service':d||'Belum diisi'},
+GRO=(j,o)=>o=='Mini HQ Solo'||o=='Belum diisi'?GR(j):/restaurant manager|general manager/i.test(j)?'O1':/supervisor|spv|head|kepala|chef/i.test(j)&&!/senior/i.test(j)?'O2':/captain|koordinator/i.test(j)?'O3':/senior/i.test(j)?'O4':/junior|helper|steward|runner/i.test(j)?'O6':'O5',
+OUTN=u=>/shu/i.test(u)?'Shu Guo Yin Xiang':/you/i.test(u)?'You Ma You La':/may/i.test(u)?'May Star':/group|hq|head ?quarter/i.test(u)?'Mini HQ Solo':'Belum diisi',N0=v=>+String(v||0).replace(/[^\d.-]/g,'')||0;
 async function pullSheet(){try{let j;try{j=await post({act:'data',t:TK})}catch(e){throw new Error('tidak bisa terhubung ke server (cek URL /exec)')}
  if(j.error==='unauthorized'){toast('Sesi berakhir, silakan masuk lagi.');return setTimeout(logout,1200)}
  if(j.error)throw new Error(j.error);
  const sig=JSON.stringify(j);
  if(sig!==SIG){SIG=sig;
-  RL=(j.karyawan||[]).filter(k=>k['nik karyawan']&&k['nama lengkap']).map(k=>{const n=String(k['nama lengkap']).trim(),jb=String(k['jabatan']||'').trim(),u=String(k['unit kerja']||'').trim(),g=String(k['jenis kelamin']||'');return{nik:String(k['nik karyawan']).trim(),nama:n,pj:n.split(' ')[0],jab:jb,dept:k['departemen']||'-',gr:GR(jb),atasan:String(k['atasan langsung']||'').trim()||'(belum diisi)',st:ST(k['status kepegawaian']),unit:u||'Group',out:OUTN(u),jk:!g?'Tidak diisi':/^(p|perempuan|wanita)/i.test(g)?'Perempuan':'Laki-laki',mi:sdt(k['tanggal bergabung']),ki:sdt(k['tanggal keluar']),gp:N0(k['gaji pokok']),tj:N0(k['tunjangan tetap']),tt:N0(k['tunjangan tidak tetap']),masuk:fd(sdt(k['tanggal bergabung'])),akhir:fd(sdt(k['akhir kontrak'])),lhr:sdt(k['tanggal lahir']),pend:[k['pendidikan terakhir'],k['jurusan']].filter(ISI).join(' ')||'(belum diisi)',dok:DKC.map(c=>ISI(k[c])?1:0)}}).sort((x,y)=>x.nik<y.nik?-1:1);
+  RL=(j.karyawan||[]).filter(k=>String(k['nama lengkap']||'').trim()).map(k=>{const n=String(k['nama lengkap']).trim(),jb=String(k['jabatan']||'').trim(),u=String(k['unit kerja']||'').trim(),o=OUTN(u),g=String(k['jenis kelamin']||'');return{nik:String(k['nik karyawan']||'').trim()||'(belum diisi)',nama:n,pj:n.split(' ')[0],jab:jb,dept:DP(k['departemen']),gr:GRO(jb,o),atasan:String(k['atasan langsung']||'').trim()||'(belum diisi)',st:ST(k['status kepegawaian']),unit:u||'Group',out:o,jk:!g?'Tidak diisi':/^(p|perempuan|wanita)/i.test(g)?'Perempuan':'Laki-laki',mi:sdt(k['tanggal bergabung']),ki:sdt(k['tanggal keluar']),gp:N0(k['gaji pokok']),tj:N0(k['tunjangan tetap']),tt:N0(k['tunjangan tidak tetap']),masuk:fd(sdt(k['tanggal bergabung'])),akhir:fd(sdt(k['akhir kontrak'])),lhr:sdt(k['tanggal lahir']),pend:[k['pendidikan terakhir'],k['jurusan']].filter(ISI).join(' ')||'(belum diisi)',dok:DKC.map(c=>ISI(k[c])?1:0)}}).sort((x,y)=>x.nik<y.nik?-1:1);
   IZ=(j.absensi||[]).filter(r=>/^(Izin|Sakit)$/.test(String(r.jenis).trim())).map(r=>({n:String(r.nama||'').trim(),j:String(r.jenis).trim()}));
   setAbs((j.absensi||[]).map(r=>({tgl:sdt(r.tanggal),jam:stt(r.jam),nama:String(r.nama||'').trim(),jab:String(r.jabatan||'').trim(),jenis:String(r.jenis||'').trim()})).filter(r=>r.tgl&&r.jam&&r.nama&&/^(Masuk|Pulang)$/.test(r.jenis)));
   const a=document.activeElement;if(!(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)))go()}
